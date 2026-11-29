@@ -200,11 +200,24 @@ h1{white-space:normal !important}
 details.mnav{display:none;position:relative}
 details.mnav > summary{list-style:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line3);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--fg);box-sizing:border-box}
 details.mnav > summary::-webkit-details-marker{display:none}
-.mpanel{position:absolute;right:0;top:50px;min-width:220px;display:flex;flex-direction:column;padding:8px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.14);z-index:60}
-.mpanel a{display:block !important;padding:13px 14px;border-radius:8px;text-decoration:none;color:var(--fg);font-size:16px}
+/* Phone menu (JD, 29 Nov): full-screen and full-bleed, not a floating box. Big ruled rows like the rest of the site; the header stays on top. */
+.mpanel{position:fixed;inset:0;z-index:-1;display:flex;flex-direction:column;justify-content:flex-start;padding:calc(env(safe-area-inset-top, 0px) + 96px) clamp(20px, 3vw, 40px) calc(env(safe-area-inset-bottom, 0px) + 32px);background:var(--bg);overflow-y:auto;animation:mpIn .25s ease both}
+.mpanel > a{display:flex !important;align-items:center;justify-content:space-between;padding:18px 0;border-top:1px solid var(--line2);text-decoration:none;color:var(--fg);font-size:clamp(30px, 8.5vw, 44px);font-weight:300;letter-spacing:-.02em;line-height:1.1;animation:mpLink .4s cubic-bezier(.2,.7,.2,1) both}
+.mpanel > a:last-of-type{border-bottom:1px solid var(--line2)}
+.mpanel > a::after{content:'\2192';font-size:.55em;color:var(--muted);transition:transform .25s ease,color .25s ease}
+.mpanel > a:nth-child(2){animation-delay:.04s}.mpanel > a:nth-child(3){animation-delay:.08s}.mpanel > a:nth-child(4){animation-delay:.12s}.mpanel > a:nth-child(5){animation-delay:.16s}
+.mpanel > a:hover,.mpanel > a:focus-visible{color:var(--accent)}.mpanel > a:hover::after,.mpanel > a:focus-visible::after{color:var(--accent);transform:translateX(4px)}
+@keyframes mpIn{from{opacity:0}to{opacity:1}}@keyframes mpLink{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mpanel,.mpanel > a{animation:none}}
+.mfoot{display:flex;gap:10px;margin-top:28px;animation:mpLink .4s cubic-bezier(.2,.7,.2,1) .2s both}.mfoot a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--line3);border-radius:999px;text-decoration:none;color:var(--fg);font-size:15px;font-weight:500}.mfoot a:hover,.mfoot a:focus-visible{border-color:var(--accent);color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.mfoot{animation:none}}
+/* The header's blur would trap the fixed menu inside the header, so it's switched off while the menu is open; the page behind doesn't scroll. */
+header:has(details.mnav[open]){backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:var(--bg) !important}
+html:has(details.mnav[open]){overflow:hidden}
+header:has(details.mnav[open]) > span{opacity:0}
+details.mnav .mx{display:none}details.mnav[open] .mh{display:none}details.mnav[open] .mx{display:block}
 /* Nothing may push the page sideways on phones (e.g. the How I work ring mid-turn). */
 html,body{overflow-x:clip}
-.mpanel a:hover,.mpanel a:focus-visible{background:var(--panel)}
 @media (max-width: 900px){details.mnav{display:block}header nav{gap:10px !important}}
 @media (max-width: 600px){header .hloc,header .hcrumb{display:none !important}.nbook{padding:0 13px !important;font-size:13px !important;min-height:38px}}
 .nofx,.nofx *{transition-duration:0s !important;transition-delay:0s !important}
@@ -265,7 +278,7 @@ header{transition:background-color .3s ease,border-color .3s ease}
 <a href="#contact" class="{{ nav.contact }}" onClick="{{ nav.contactGo }}" style="text-decoration: none; color: var(--muted); font-weight: 600">Contact</a>
 <a href="https://calendar.app.google/qWgKWMws2qoUTRYHA" target="_blank" rel="noopener" class="nbook" style="display: inline-flex; align-items: center; min-height: 38px; text-decoration: none; background: var(--accent); color: #fff; border-radius: 999px; padding: 0 16px; font-weight: 500; white-space: nowrap">Book an intro call</a>
 <button onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" style="width: 40px; height: 40px; border-radius: 50%; background: transparent; color: var(--fg); border: 1px solid var(--line3); cursor: pointer; font-size: 15px; line-height: 1">{{ themeIcon }}</button>
-<details class="mnav"><summary aria-label="Menu"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></summary><div class="mpanel"><a href="#selected-work">Projects</a><a href="#writing">Writing</a><a href="#services">Work with me</a><a href="about.html">About</a><a href="#contact">Contact</a></div></details>
+<details class="mnav"><summary aria-label="Menu"><svg class="mh" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><svg class="mx" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></summary><div class="mpanel"><a href="#selected-work">Projects</a><a href="#writing">Writing</a><a href="#services">Work with me</a><a href="about.html">About</a><a href="#contact">Contact</a><div class="mfoot"><a href="assets/Jack-Donovan-CV.pdf" download>CV ↓</a><a href="https://www.linkedin.com/in/jackdonovanux/" target="_blank" rel="noopener">LinkedIn ↗</a></div></div></details>
 </nav>
 </div>
 <span aria-hidden="true" style="{{ depthStyle }}"></span>
