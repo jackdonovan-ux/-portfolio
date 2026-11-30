@@ -941,7 +941,7 @@ class Component extends DCLogic {
       stepsInner: this.state.rm ? '' : 'position: sticky; top: 84px',
       h1Class: 'h1g hb' + (this.state.h1in ? ' in' : ''),
       washStyle: '',
-      depthStyle: 'position: absolute; left: 0; bottom: -1px; height: 2px; width: calc(var(--sd) * 100%); background: rgb(' + day + '); pointer-events: none',
+      depthStyle: 'position: absolute; left: 0; bottom: -1px; height: 2px; width: calc(var(--sd) * 100%); background: rgb(' + gridRgb + '); pointer-events: none', // scroll-depth line takes the grid's time-of-day purple (JD, 30 Nov 10:45)
       traits, quote, qAll, fxOpts,
       stripIn: () => this.setState({ hold: true }),
       stripOut: () => this.setState({ hold: false }),
