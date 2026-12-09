@@ -165,7 +165,7 @@ h1{white-space:normal !important}
 /* Selected work: each row's rule draws left to right, then the row settles in (26 Nov). */
 .wrow > li{position:relative}
 /* Gallery strip (9 Dec): mini mosaic, quieter than the case studies (mono, short tiles, captions over the image). */
-.eg-m{position:relative;display:block;aspect-ratio:2/1;overflow:hidden;padding:0;margin:0;border:0;border-right:1px solid var(--line3);border-bottom:1px solid var(--line3);background:#1a1a1b;font:inherit;text-align:left;color:#fff;cursor:zoom-in;z-index:46}
+.eg-m{position:relative;display:block;aspect-ratio:3/1;overflow:hidden;padding:0;margin:0;border:0;border-right:1px solid var(--line3);border-bottom:1px solid var(--line3);background:#1a1a1b;font:inherit;text-align:left;color:#fff;cursor:zoom-in;z-index:46}
 .eg-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(.92) brightness(.92);transition:filter .7s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .eg-m::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(12,12,13,.8) 0%,rgba(12,12,13,.3) 50%,rgba(12,12,13,0) 100%);pointer-events:none}
 .eg-cap{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:16px 18px}
@@ -420,7 +420,7 @@ header{transition:background-color .3s ease,border-color .3s ease}
 <div class="{{ prevClass }}" ref="{{ setPrev }}" aria-hidden="true"><img src="{{ prevImg }}" alt=""></div>
 <!-- GALLERY STRIP (9 Dec): a quiet mini mosaic as a page break; mono until hovered, each opens an image gallery -->
 <h3 id="other-projects" style="margin: 88px 0 24px; font-family: var(--hf); font-weight: 400; font-size: 20px; line-height: 1.2; letter-spacing: -.01em">Other projects</h3>
-<div class="eg" aria-labelledby="other-projects" role="group" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line3); border-left: 1px solid var(--line3)">
+<div class="eg" aria-labelledby="other-projects" role="group" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line3); border-left: 1px solid var(--line3)">
 <sc-for list="{{ earlier }}" as="e" hint-placeholder-count="3">
 <button type="button" class="eg-m" onClick="{{ e.open }}" aria-label="{{ e.aria }}">
 <img src="{{ e.prev }}" alt="" loading="lazy" style="{{ e.pos }}">
@@ -596,7 +596,8 @@ header{transition:background-color .3s ease,border-color .3s ease}
 <!-- EARLIER WORK VIEWER: arrows or ← → to move, Esc / × / click outside to close; focus returns to the tile -->
 <sc-if value="{{ egOpen }}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-modal="true" aria-label="{{ eg.label }}" tabindex="-1" ref="{{ setEgv }}" onClick="{{ egBack }}" onKeyDown="{{ egKey }}" style="position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 72px clamp(16px, 7vw, 112px) 32px; box-sizing: border-box; background: rgba(12,12,13,.94); cursor: zoom-out">
-<img src="{{ eg.src }}" alt="{{ eg.alt }}" style="display: block; max-width: 100%; max-height: calc(100vh - 170px); object-fit: contain; cursor: default">
+<p style="margin: 0; max-width: 64ch; text-align: center; font-size: 15px; line-height: 1.5; color: #e9e6df; cursor: default"><span style="font-weight: 500; color: #fff">{{ eg.title }}</span>&nbsp;&nbsp;·&nbsp;&nbsp;{{ eg.role }}</p>
+<img src="{{ eg.src }}" alt="{{ eg.alt }}" style="display: block; max-width: 100%; max-height: calc(100vh - 240px); object-fit: contain; cursor: default">
 <p style="margin: 0; max-width: 70ch; text-align: center; font-size: 14px; line-height: 1.5; color: #c9c6be"><span style="color: #8f8c85; font-variant-numeric: tabular-nums">{{ eg.count }}</span>&nbsp;&nbsp;{{ eg.cap }}</p>
 <sc-if value="{{ eg.many }}" hint-placeholder-val="{{ true }}">
 <button type="button" class="egv-nav" onClick="{{ egPrev }}" aria-label="Previous image" style="left: 16px"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="display: block"><path d="M15 9H3M8 4L3 9l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -618,16 +619,14 @@ const introMark = () => { try { localStorage.setItem(INTRO_KEY, String(Date.now(
 const LOADER_LINE = (typeof window !== 'undefined' && window.innerWidth < 600) ? 'What should we\nbuild first?' : 'What should we build first?';
 // Earlier work (9 Dec): images exported from JD's Figma Playground. Captions describe what's shown, nothing more.
 const EARLIER = [
-  { client: 'Matter of Form', sector: 'Luxury travel', title: 'Belmond – Orient Express', pos: 'object-position: 50% 30%', line: 'Shaping how travellers explore the train and book their journey.', prev: 'assets/mof-vsoe-mobile.jpg', imgs: [
+  { client: 'Matter of Form', sector: 'Luxury travel', title: 'Belmond – Orient Express', role: 'Senior UX Designer at Matter of Form, 2021. I shaped the content strategy, information architecture and booking journey.', pos: 'object-position: 50% 30%', line: 'Shaping how travellers explore the train and book their journey.', prev: 'assets/mof-vsoe-mobile.jpg', imgs: [
     { src: 'assets/mof-vsoe-mobile.jpg', alt: 'Mobile pages for the Venice Simplon-Orient-Express site, from journey chapters to suites and dining', cap: 'Mobile pages: journey chapters, suites, dining' },
     { src: 'assets/mof-vsoe-whiteboard.jpg', alt: 'Whiteboard sketch of the site map, content list and page wireframes', cap: 'Working it out: site map, content and page structure' },
     { src: 'assets/mof-vsoe-booking.jpg', alt: 'Journey search results page with filters, two routes and a map of Europe', cap: 'Journey search and results, with the route map' } ] },
-  { client: 'Matter of Form', sector: 'Digital health', title: 'Ampersand Health', pos: 'object-position: 50% 25%', line: 'A website and app helping people manage IBD and arthritis day to day.', prev: 'assets/mof-ampersand-grid.jpg', imgs: [
+  { client: 'Matter of Form', sector: 'Digital health', title: 'Ampersand Health', role: 'Senior UX Designer at Matter of Form, 2021. I led the quant and qual research, refined the website content, and re-designed the mobile app onboarding.', pos: 'object-position: 50% 25%', line: 'A website and app helping people manage IBD and arthritis day to day.', prev: 'assets/mof-ampersand-grid.jpg', imgs: [
     { src: 'assets/mof-ampersand-grid.jpg', alt: 'Ampersand Health brand and product imagery: app screens, tablet homepage and mood tracking chart', cap: 'Brand and product, across app and web' },
     { src: 'assets/mof-ampersand-devices.jpg', alt: 'Ampersand Health website and app across laptop, tablet and phone', cap: 'Website and app, across devices' },
-    { src: 'assets/mof-ampersand-desktop.jpg', alt: 'Desktop homepage with the navigation menu open', cap: 'Desktop homepage, menu open' } ] },
-  { client: 'Matter of Form', sector: 'Safari travel', title: 'Wilderness', pos: 'object-position: 0% 0%', line: 'A website for safari journeys across eight African countries.', prev: 'assets/mof-wilderness-home.jpg', imgs: [
-    { src: 'assets/mof-wilderness-home.jpg', alt: 'Wilderness homepage with the destinations menu open over a leopard', cap: 'Homepage, destinations menu open' } ] }
+    { src: 'assets/mof-ampersand-desktop.jpg', alt: 'Desktop homepage with the navigation menu open', cap: 'Desktop homepage, menu open' } ] }
 ];
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { film: 1, still: false, tone: 'hero', loader: true, lt: 0, lout: false, theme: 'light', h1in: false, caret: 'typing', typed: 0, stage: 0, open: 0, q: 0, fx: 'mono', docked: false, hold: false, qbar: false, qhold: false }; }
@@ -952,7 +951,7 @@ class Component extends DCLogic {
       earlier: EARLIER.map((x, p) => ({ ...x, cta: x.imgs.length > 1 ? 'View ' + x.imgs.length + ' images' : 'View image', enter: () => { if (this.state.prev !== x.prev) this.setState({ prev: x.prev }); }, aria: x.title + ', ' + x.sector + ': view ' + x.imgs.length + (x.imgs.length > 1 ? ' images' : ' image'),
         open: (e) => { this._egFrom = e && e.currentTarget; try { document.body.style.overflow = 'hidden'; } catch (z) {} this.setState({ eg: { p, i: 0 } }); } })),
       egOpen: !!this.state.eg,
-      eg: (() => { const g = this.state.eg; if (!g) return { src: '', alt: '', cap: '', count: '', label: '', many: false }; const x = EARLIER[g.p], im = x.imgs[g.i]; return { src: im.src, alt: im.alt, cap: im.cap, count: x.imgs.length > 1 ? (g.i + 1) + ' / ' + x.imgs.length : '', label: x.title + ' gallery', many: x.imgs.length > 1 }; })(),
+      eg: (() => { const g = this.state.eg; if (!g) return { src: '', alt: '', cap: '', count: '', label: '', title: '', role: '', many: false }; const x = EARLIER[g.p], im = x.imgs[g.i]; return { src: im.src, alt: im.alt, cap: im.cap, title: x.title, role: x.role, count: x.imgs.length > 1 ? (g.i + 1) + ' / ' + x.imgs.length : '', label: x.title + ' gallery', many: x.imgs.length > 1 }; })(),
       setEgv: (el) => { if (el && el !== this._egv) { this._egv = el; try { el.focus(); } catch (z) {} } if (!el) this._egv = null; },
       egClose: () => this._egClose(),
       egBack: (e) => { if (e.target === e.currentTarget) this._egClose(); },
