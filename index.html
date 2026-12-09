@@ -164,6 +164,19 @@ h1{white-space:normal !important}
 
 /* Selected work: each row's rule draws left to right, then the row settles in (26 Nov). */
 .wrow > li{position:relative}
+/* Gallery strip (9 Dec): mini mosaic, quieter than the case studies (mono, short tiles, captions over the image). */
+.eg-m{position:relative;display:block;aspect-ratio:2/1;overflow:hidden;padding:0;margin:0;border:0;border-right:1px solid var(--line3);border-bottom:1px solid var(--line3);background:#1a1a1b;font:inherit;text-align:left;color:#fff;cursor:zoom-in;z-index:46}
+.eg-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(.92) brightness(.92);transition:filter .7s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.eg-m::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(12,12,13,.8) 0%,rgba(12,12,13,.3) 50%,rgba(12,12,13,0) 100%);pointer-events:none}
+.eg-cap{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:16px 18px}
+.eg-go{font-size:13px;font-weight:500;white-space:nowrap;opacity:0;transform:translateX(-4px);transition:opacity .3s ease,transform .3s ease}
+.eg-m:hover img,.eg-m:focus-visible img{filter:none;transform:scale(1.03)}
+.eg-m:hover .eg-go,.eg-m:focus-visible .eg-go{opacity:1;transform:none}
+.eg-m:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (hover:none){.eg-m img{filter:none}.eg-go{opacity:1;transform:none}}
+.egv-nav{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(12,12,13,.5);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.egv-nav:focus-visible,.egv-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:760px){.eg{grid-template-columns:minmax(0,1fr) !important}.eg-m{aspect-ratio:5/2}.egv-nav{top:auto;bottom:16px;margin-top:0}}
 .wrow > li::before{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--line2);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 105ms)}
 .wrow > li > a{opacity:0;transform:translateY(8px);transition:opacity .65s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 105ms + 210ms)}
 .wrow.in > li::before{transform:none}.wrow.in > li > a{opacity:1;transform:none}
@@ -387,9 +400,9 @@ header{transition:background-color .3s ease,border-color .3s ease}
 </section>
 
 <!-- SELECTED WORK: a text-led index, an easy way in for scrollers -->
-<section id="selected-work" aria-label="Selected work" data-tone="do" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 0 clamp(24px, 6vw, 96px) 136px">
+<section id="selected-work" aria-label="Selected case studies" data-tone="do" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 0 clamp(24px, 6vw, 96px) 136px">
 <div style="margin-bottom: 18px; font: 500 11px/1 'Geist', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted)">Projects</div>
-<h2 class="bw" style="margin: 0 0 40px; font-family: var(--hf); font-weight: 400; font-size: clamp(1.5rem, 2vw, 1.75rem); line-height: 1.1; letter-spacing: -.015em"><span>Selected</span> <span>work</span></h2>
+<h2 class="bw" style="margin: 0 0 40px; font-family: var(--hf); font-weight: 400; font-size: clamp(1.5rem, 2vw, 1.75rem); line-height: 1.1; letter-spacing: -.015em"><span>Selected</span> <span>case</span> <span>studies</span></h2>
 <ol class="wrow" onMouseMove="{{ prevMove }}" onMouseLeave="{{ prevOut }}" style="list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line3)">
 <sc-for list="{{ index }}" as="r" hint-placeholder-count="5">
 <li>
@@ -405,6 +418,16 @@ header{transition:background-color .3s ease,border-color .3s ease}
 </sc-for>
 </ol>
 <div class="{{ prevClass }}" ref="{{ setPrev }}" aria-hidden="true"><img src="{{ prevImg }}" alt=""></div>
+<!-- GALLERY STRIP (9 Dec): a quiet mini mosaic as a page break; mono until hovered, each opens an image gallery -->
+<h3 id="other-projects" style="margin: 88px 0 24px; font-family: var(--hf); font-weight: 400; font-size: 20px; line-height: 1.2; letter-spacing: -.01em">Other projects</h3>
+<div class="eg" aria-labelledby="other-projects" role="group" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line3); border-left: 1px solid var(--line3)">
+<sc-for list="{{ earlier }}" as="e" hint-placeholder-count="3">
+<button type="button" class="eg-m" onClick="{{ e.open }}" aria-label="{{ e.aria }}">
+<img src="{{ e.prev }}" alt="" loading="lazy" style="{{ e.pos }}">
+<span class="eg-cap"><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-family: var(--hf); font-weight: 400; font-size: 17px; line-height: 1.2; letter-spacing: -.01em">{{ e.title }}</span><span style="font-size: 12px; opacity: .75">{{ e.client }}</span></span><span class="eg-go">{{ e.cta }}</span></span>
+</button>
+</sc-for>
+</div>
 </section>
 </main>
 
@@ -570,6 +593,18 @@ header{transition:background-color .3s ease,border-color .3s ease}
 <span style="text-transform: none; letter-spacing: .02em; font-family: 'Geist', sans-serif; font-weight: 400">Designed &amp; built by Jack Donovan with Claude.</span>
 </footer>
 </div></section>
+<!-- EARLIER WORK VIEWER: arrows or ← → to move, Esc / × / click outside to close; focus returns to the tile -->
+<sc-if value="{{ egOpen }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="{{ eg.label }}" tabindex="-1" ref="{{ setEgv }}" onClick="{{ egBack }}" onKeyDown="{{ egKey }}" style="position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 72px clamp(16px, 7vw, 112px) 32px; box-sizing: border-box; background: rgba(12,12,13,.94); cursor: zoom-out">
+<img src="{{ eg.src }}" alt="{{ eg.alt }}" style="display: block; max-width: 100%; max-height: calc(100vh - 170px); object-fit: contain; cursor: default">
+<p style="margin: 0; max-width: 70ch; text-align: center; font-size: 14px; line-height: 1.5; color: #c9c6be"><span style="color: #8f8c85; font-variant-numeric: tabular-nums">{{ eg.count }}</span>&nbsp;&nbsp;{{ eg.cap }}</p>
+<sc-if value="{{ eg.many }}" hint-placeholder-val="{{ true }}">
+<button type="button" class="egv-nav" onClick="{{ egPrev }}" aria-label="Previous image" style="left: 16px">←</button>
+<button type="button" class="egv-nav" onClick="{{ egNext }}" aria-label="Next image" style="right: 16px">→</button>
+</sc-if>
+<button type="button" class="egv-x" onClick="{{ egClose }}" aria-label="Close gallery" style="position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff; font-size: 22px; line-height: 1; cursor: pointer">×</button>
+</div>
+</sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5400}}'>
@@ -581,6 +616,20 @@ const INTRO_KEY = 'jdux-intro-at', VISIT_MS = 30 * 60 * 1000;
 const introSeen = () => { try { return Date.now() - (+localStorage.getItem(INTRO_KEY) || 0) < VISIT_MS; } catch (e) { return false; } };
 const introMark = () => { try { localStorage.setItem(INTRO_KEY, String(Date.now())); } catch (e) {} };
 const LOADER_LINE = (typeof window !== 'undefined' && window.innerWidth < 600) ? 'What should we\nbuild first?' : 'What should we build first?';
+// Earlier work (9 Dec): images exported from JD's Figma Playground. Captions describe what's shown, nothing more.
+const EARLIER = [
+  { client: 'Matter of Form', sector: 'Luxury travel', title: 'Belmond – Orient Express', pos: 'object-position: 50% 30%', line: 'Shaping how travellers explore the train and book their journey.', prev: 'assets/mof-vsoe-mobile.jpg', imgs: [
+    { src: 'assets/mof-vsoe-desktop.jpg', alt: 'Belmond Venice Simplon-Orient-Express homepage hero on a desktop screen', cap: 'Homepage hero' },
+    { src: 'assets/mof-vsoe-mobile.jpg', alt: 'Mobile pages for the Venice Simplon-Orient-Express site, from journey chapters to suites and dining', cap: 'Mobile pages: journey chapters, suites, dining' },
+    { src: 'assets/mof-vsoe-booking.jpg', alt: 'Journey search results page with filters, two routes and a map of Europe', cap: 'Journey search and results, with the route map' },
+    { src: 'assets/mof-vsoe-whiteboard.jpg', alt: 'Whiteboard sketch of the site map, content list and page wireframes', cap: 'Working it out: site map, content and page structure' } ] },
+  { client: 'Matter of Form', sector: 'Digital health', title: 'Ampersand Health', pos: 'object-position: 50% 25%', line: 'A website and app helping people manage IBD and arthritis day to day.', prev: 'assets/mof-ampersand-grid.jpg', imgs: [
+    { src: 'assets/mof-ampersand-grid.jpg', alt: 'Ampersand Health brand and product imagery: app screens, tablet homepage and mood tracking chart', cap: 'Brand and product, across app and web' },
+    { src: 'assets/mof-ampersand-devices.jpg', alt: 'Ampersand Health website and app across laptop, tablet and phone', cap: 'Website and app, across devices' },
+    { src: 'assets/mof-ampersand-desktop.jpg', alt: 'Desktop homepage with the navigation menu open', cap: 'Desktop homepage, menu open' } ] },
+  { client: 'Matter of Form', sector: 'Safari travel', title: 'Wilderness', pos: 'object-position: 0% 0%', line: 'A website for safari journeys across eight African countries.', prev: 'assets/mof-wilderness-home.jpg', imgs: [
+    { src: 'assets/mof-wilderness-home.jpg', alt: 'Wilderness homepage with the destinations menu open over a leopard', cap: 'Homepage, destinations menu open' } ] }
+];
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { film: 1, still: false, tone: 'hero', loader: true, lt: 0, lout: false, theme: 'light', h1in: false, caret: 'typing', typed: 0, stage: 0, open: 0, q: 0, fx: 'mono', docked: false, hold: false, qbar: false, qhold: false }; }
   componentDidMount() {
@@ -771,6 +820,8 @@ class Component extends DCLogic {
     T(4050, () => this.setState({ stage: 9 }));   // case study tiles, one by one
     T(5000, () => this.setState({ stage: 10 }));  // About, the final piece
   }
+  _egStep(d) { const g = this.state.eg; if (!g) return; const n = EARLIER[g.p].imgs.length; this.setState({ eg: { p: g.p, i: (g.i + d + n) % n } }); }
+  _egClose() { this.setState({ eg: null }); try { document.body.style.overflow = ''; } catch (z) {} const b = this._egFrom; if (b) setTimeout(() => { try { b.focus(); } catch (z) {} }, 0); }
   componentWillUnmount() { clearTimeout(this._bpT); window.removeEventListener('scroll', this._bpScroll); clearInterval(this._ty2); window.removeEventListener('resize', this._onResize); clearInterval(this._cu); clearTimeout(this._cuT); if (this._sio) this._sio.disconnect(); clearInterval(this._clk); clearTimeout(this._qt); clearTimeout(this._qb); (this._timers || []).forEach(clearTimeout); clearInterval(this._ty); document.removeEventListener('scroll', this._onScroll, true); clearInterval(this._rot); clearInterval(this._wrot); window.removeEventListener('scroll', this._depth); if (this._mio) this._mio.disconnect(); clearTimeout(this._mfT); if (this._io) this._io.disconnect(); if (this._tio) this._tio.disconnect(); }
   renderVals() {
     const fa = this.state.film;
@@ -898,6 +949,17 @@ class Component extends DCLogic {
       setStats: (el) => { this._stats = el; },
       // Selected work: a small preview of the case study follows the pointer over the index (pointer devices only).
       setPrev: (el) => { this._prev = el; },
+      // Earlier work (9 Dec): Matter of Form projects. JD: Senior UX Designer on all three; fine to show (no NDA).
+      earlier: EARLIER.map((x, p) => ({ ...x, cta: x.imgs.length > 1 ? 'View ' + x.imgs.length + ' images' : 'View image', enter: () => { if (this.state.prev !== x.prev) this.setState({ prev: x.prev }); }, aria: x.title + ', ' + x.sector + ': view ' + x.imgs.length + (x.imgs.length > 1 ? ' images' : ' image'),
+        open: (e) => { this._egFrom = e && e.currentTarget; try { document.body.style.overflow = 'hidden'; } catch (z) {} this.setState({ eg: { p, i: 0 } }); } })),
+      egOpen: !!this.state.eg,
+      eg: (() => { const g = this.state.eg; if (!g) return { src: '', alt: '', cap: '', count: '', label: '', many: false }; const x = EARLIER[g.p], im = x.imgs[g.i]; return { src: im.src, alt: im.alt, cap: im.cap, count: x.imgs.length > 1 ? (g.i + 1) + ' / ' + x.imgs.length : '', label: x.title + ' gallery', many: x.imgs.length > 1 }; })(),
+      setEgv: (el) => { if (el && el !== this._egv) { this._egv = el; try { el.focus(); } catch (z) {} } if (!el) this._egv = null; },
+      egClose: () => this._egClose(),
+      egBack: (e) => { if (e.target === e.currentTarget) this._egClose(); },
+      egPrev: (e) => { e.stopPropagation(); this._egStep(-1); },
+      egNext: (e) => { e.stopPropagation(); this._egStep(1); },
+      egKey: (e) => { if (e.key === 'Escape') { e.stopPropagation(); this._egClose(); } else if (e.key === 'ArrowLeft') this._egStep(-1); else if (e.key === 'ArrowRight') this._egStep(1); },
       prevImg: this.state.prev || 'assets/tile-practi.jpg',
       prevClass: 'wprev' + (this.state.prevOn ? ' on' : ''),
       prevMove: (e) => { const el = this._prev; if (el) el.style.transform = 'translate(' + (e.clientX + 28) + 'px, ' + (e.clientY - 94) + 'px)'; if (!this.state.prevOn) this.setState({ prevOn: true }); },
