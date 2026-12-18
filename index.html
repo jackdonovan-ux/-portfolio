@@ -917,7 +917,7 @@ class Component extends DCLogic {
     const CS = { 'Practi': 'practi.html', 'Kaluza': 'kaluza.html', 'Ford Mach-E': 'ford.html', 'Wadi Safar': 'wadi.html', 'Ford UK': 'ford.html' };
     const M = F.map((d, i) => ({ href: CS[d.name], img: d.img, logo: d.logo, logoAlt: d.logoAlt, lh: d.lh, sector: d.sector, client: d.name, line: d.line, bg: d.bg, aria: d.name + ' case study', soon: false, area: MA[i] }))
       .concat([
-        { img: 'assets/tile-zepho.jpg', logo: 'assets/logo-zepho-white.svg', logoAlt: 'Zepho', lh: 20, sector: 'Fitness', line: 'Coming soon', noTag: true, bg: '#141413', aria: 'Zepho fitness case study, coming soon', soon: true, area: 'e', pos: '42% 55%' },
+        { href: 'zepho.html', img: 'assets/tile-zepho.jpg', logo: 'assets/logo-zepho-white.svg', logoAlt: 'Zepho', lh: 20, sector: 'Fitness', line: 'What keeps athletes using an AI coach?', bg: '#141413', aria: 'Zepho case study (password protected)', soon: false, area: 'e', pos: '42% 55%' },
         { img: '', logo: '', text: true, portal: true, kicker: 'AI Playground', title: 'Coming soon', noTag: true, bg: '#141413', aria: 'AI Playground, coming soon', soon: true, area: 'p' }
       ]);
     const order = { a: 1, b: 2, c: 3, d: 4, e: 5, p: 6 };
@@ -981,8 +981,8 @@ class Component extends DCLogic {
         { img: 'assets/tile-kaluza.jpg', name: 'Kaluza', client: 'Kaluza', line: 'Scaling UX to accelerate the energy transition.', sector: 'Energy SaaS', type: 'Design leadership', year: '2024–26' },
         { img: 'assets/tile-ford.jpg', name: 'Ford Mach-E', client: 'OLIVER & Ford UK', line: 'Helping EV buyers build their dream Mustang.', sector: 'Automotive', type: 'Configurator', year: '2022' },
         { img: 'assets/tile-wadi.jpg', name: 'Wadi Safar', client: 'Matter of Form', line: 'A bilingual app to sell a kingdom’s future vision.', sector: 'Hospitality', type: 'Native app', year: '2021' },
-        { img: 'assets/tile-zepho.jpg', name: 'Zepho', client: 'With Neil Sampson', line: 'What keeps athletes using an AI coach?', sector: 'Fitness', type: 'Research & strategy', year: '2026', soon: true }
-      ].map((x, i) => ({ ...x, enter: () => { if (this.state.prev !== x.img) this.setState({ prev: x.img }); }, href: { 'Practi': 'practi.html', 'Kaluza': 'kaluza.html', 'Ford Mach-E': 'ford.html', 'Wadi Safar': 'wadi.html', 'Ford UK': 'ford.html' }[x.name] || '#', num: '0' + (i + 1), aria: x.name + (x.soon ? ' case study, coming soon' : ' case study'), go: x.soon ? 'Coming soon' : 'Read →',
+        { img: 'assets/tile-zepho.jpg', name: 'Zepho', client: 'With Neil Sampson', line: 'What keeps athletes using an AI coach?', sector: 'Fitness', type: 'Research & strategy', year: '2026', soon: false }
+      ].map((x, i) => ({ ...x, enter: () => { if (this.state.prev !== x.img) this.setState({ prev: x.img }); }, href: { 'Practi': 'practi.html', 'Kaluza': 'kaluza.html', 'Ford Mach-E': 'ford.html', 'Wadi Safar': 'wadi.html', 'Ford UK': 'ford.html', 'Zepho': 'zepho.html' }[x.name] || '#', num: '0' + (i + 1), aria: x.name + (x.soon ? ' case study, coming soon' : ' case study'), go: x.soon ? 'Coming soon' : 'Read →',
         row: 'display: grid; grid-template-columns: 48px minmax(0, 1.1fr) minmax(0, 2fr) minmax(0, 1fr) 90px 110px; gap: 24px; align-items: center; padding: 24px 12px; text-decoration: none; color: var(--fg)' + (x.soon ? '; cursor: default' : ''),
         goStyle: 'justify-self: end; font-size: 14px; font-weight: 500; white-space: nowrap; color: ' + (x.soon ? 'var(--muted)' : 'var(--accent-ink)') })),
       setRoot: (el) => { this._root = el; },
