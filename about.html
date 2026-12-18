@@ -12,11 +12,11 @@
 <meta property="og:title" content="About — Jack Donovan">
 <meta property="og:description" content="Product & Service Design Lead with over 15 years in tech across EMEA and APAC.">
 <meta property="og:url" content="https://jackdonovan.co/about.html">
-<meta property="og:image" content="https://jackdonovan.co/assets/portrait-jack.jpg">
+<meta property="og:image" content="https://jackdonovan.co/assets/about-portrait-jack.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="About — Jack Donovan">
 <meta name="twitter:description" content="Product & Service Design Lead with over 15 years in tech across EMEA and APAC.">
-<meta name="twitter:image" content="https://jackdonovan.co/assets/portrait-jack.jpg">
+<meta name="twitter:image" content="https://jackdonovan.co/assets/about-portrait-jack.jpg">
 <link rel="icon" type="image/png" href="assets/jdux-logo.png">
 <link rel="apple-touch-icon" href="assets/jdux-logo.png">
 </head>
@@ -57,6 +57,7 @@ a{color:var(--fg)}a:hover{opacity:.8}
 @media (max-width: 900px){.body-grid{grid-template-columns:1fr !important}.toc-col{display:none}.glance{grid-template-columns:1fr 1fr !important}.stats{grid-template-columns:1fr !important}.ba{grid-template-columns:1fr !important}.growth{grid-template-columns:1fr 1fr !important}}
 .nl{transition:color .25s ease}.nl:hover,.nl:focus-visible,.nl.on{color:var(--fg) !important;opacity:1}
 @media (max-width: 900px){header nav .nl{display:none !important}}
+@media (max-width: 700px){.about-sec{padding-top:24px !important}.about-row{row-gap:28px !important}}
 /* Phones: the nav folds into a menu; the header keeps the logo, booking button, theme toggle and menu (26 Nov). */
 details.mnav{display:none;position:relative}
 details.mnav > summary{list-style:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line3);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--fg);box-sizing:border-box}
@@ -110,12 +111,11 @@ html,body{overflow-x:clip}
 </header>
 
 <!-- ABOUT -->
-<section id="about" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 112px clamp(24px, 5vw, 80px) 120px">
-<div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; font: 500 11px/1 'Geist', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted)"><h1 style="margin: 0; font: inherit; letter-spacing: inherit">About</h1></div>
-<div style="display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-start">
+<section id="about" class="about-sec" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 112px clamp(24px, 5vw, 80px) 120px">
+<h1 style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0">About</h1>
+<div class="about-row" style="display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-start">
 <figure class="about-fig" style="flex: 0 1 380px; margin: 0">
-<img src="assets/portrait-jack.jpg" alt="Jack Donovan" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; display: block">
-<figcaption style="margin-top: 14px; font: 500 10px/1.6 'Geist', sans-serif; letter-spacing: .07em; text-transform: uppercase; color: var(--muted)">Jack Donovan · London &amp; Brighton</figcaption>
+<img src="assets/about-portrait-jack.jpg" alt="Jack Donovan, smiling, sitting with his arms resting on his knees" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; display: block">
 </figure>
 <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 26px">
 <p style="margin: 0; font-family: var(--hf); font-size: clamp(1.2rem, 1.6vw, 1.4rem); line-height: 1.45; letter-spacing: -.01em">I’m Jack, a product and service design lead. Over 15 years in tech has taken me from commercial roles at GroupM and Salesforce, through hands-on product design, to leading design teams across EMEA and APAC.</p>
